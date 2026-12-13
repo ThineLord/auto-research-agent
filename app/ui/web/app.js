@@ -730,14 +730,10 @@ function chart(rows) {
     const y = 25 + i * 50;
     svg += `<line x1="45" x2="${width - 15}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="0" y="${y + 4}">${(max - ((max - min) * i) / 3).toFixed(1)}</text>`;
   }
+  const palette = ["var(--accent)", "var(--amber)", "var(--danger)", "var(--muted)", "var(--olive)"];
+  const seriesColor = (index) => palette[index % palette.length];
   series.forEach((key, j) => {
-    const color = [
-      "var(--accent)",
-      "var(--muted)",
-      "var(--danger)",
-      "var(--chart-4)",
-      "var(--chart-5)",
-    ][j % 5];
+    const color = seriesColor(j);
     let segment = [];
     const flush = () => {
       if (segment.length)
@@ -756,7 +752,7 @@ function chart(rows) {
       svg += `<circle cx="${cx}" cy="${cy}" r="3" fill="${color}"><title>${e(column(key))}: ${e(r[key])}</title></circle>`;
     });
   });
-  return `<svg class="chart" viewBox="0 0 ${width} 210" role="img" aria-label="${e(t(state.chart))}">${svg}<text x="45" y="205">${e(rows[0].round ?? rows[0].agent ?? "1")}</text><text x="${width - 15}" y="205" text-anchor="end">${e(rows.at(-1).round ?? rows.at(-1).agent ?? rows.length)}</text></svg><div class="legend">${series.map((k, j) => `<span style="--series-color:${["var(--accent)", "var(--muted)", "var(--danger)", "var(--chart-4)", "var(--chart-5)"][j % 5]}">${e(column(k))}</span>`).join("")}</div>`;
+  return `<svg class="chart" viewBox="0 0 ${width} 210" role="img" aria-label="${e(t(state.chart))}">${svg}<text x="45" y="205">${e(rows[0].round ?? rows[0].agent ?? "1")}</text><text x="${width - 15}" y="205" text-anchor="end">${e(rows.at(-1).round ?? rows.at(-1).agent ?? rows.length)}</text></svg><div class="legend">${series.map((k, j) => `<span style="--series-color:${seriesColor(j)}">${e(column(k))}</span>`).join("")}</div>`;
 }
 function renderAnalytics() {
   if (!analysis) {

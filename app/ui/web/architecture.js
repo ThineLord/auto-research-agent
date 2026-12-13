@@ -25,10 +25,10 @@ export function architecture(container) {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
     const inks = (dark
-      ? [["#5484ff", "#24dcff", "#576cff", "#c58aff", "#46baff"],
-         ["#3052f8", "#3381ff", "#845eff", "#697dff", "#6168ff"]]
-      : [["#88baff", "#32aafa", "#344bff", "#9860ff", "#2a92ff"],
-         ["#96cdff", "#3386ff", "#653cf2", "#5673ff", "#6d89ff"]]
+      ? [["#97ce88", "#88d598", "#e7bc64", "#f8a852", "#cbe997"],
+         ["#48865e", "#56a77b", "#be8337", "#b67530", "#648d4c"]]
+      : [["#90b776", "#529a60", "#22704b", "#d1842e", "#6a924d"],
+         ["#a7c47c", "#579866", "#337750", "#c98731", "#94a455"]]
     ).map((colors) => {
       const ink = layers[0].createLinearGradient(width * 0.2, 0, width, 0);
       colors.forEach((color, i) => ink.addColorStop(i / (colors.length - 1), color));
@@ -114,7 +114,7 @@ function drawOrbit(ctx, width, height, dark) {
   ctx.beginPath();
   for (let i = 0; i <= 120; i++) ctx.lineTo(...orbit(0.25 + i / 160));
   ctx.setLineDash([2, 5]);
-  ctx.strokeStyle = dark ? "#afccff88" : "#5166d680";
+  ctx.strokeStyle = dark ? "#fadaa688" : "#765d2b85";
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.setLineDash([]);
@@ -124,18 +124,18 @@ function drawOrbit(ctx, width, height, dark) {
   }
 }
 
-function bead(ctx, x, y, r, violet, dark) {
+function bead(ctx, x, y, r, amber, dark) {
   const aura = ctx.createRadialGradient(x, y, 0, x, y, r * 3.6);
-  aura.addColorStop(0, dark ? "#84bfff99" : "#ffffffee");
-  aura.addColorStop(1, "#9db5ff00");
+  aura.addColorStop(0, dark ? "#ffce7899" : "#ffffffee");
+  aura.addColorStop(1, "#ffcf7a00");
   ctx.fillStyle = aura;
   ctx.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
   const glass = ctx.createRadialGradient(x - r * 0.35, y - r * 0.48, 0, x, y, r);
   glass.addColorStop(0, "#ffffff");
-  glass.addColorStop(0.16, "#edfaff");
-  glass.addColorStop(0.42, violet ? "#be9dff" : "#80d8ff");
-  glass.addColorStop(0.77, violet ? "#7340f2" : "#275cff");
-  glass.addColorStop(1, "#a9eaff");
+  glass.addColorStop(0.16, "#fffcec");
+  glass.addColorStop(0.42, amber ? "#ffd783" : "#a4e1a4");
+  glass.addColorStop(0.77, amber ? "#b96512" : "#28724d");
+  glass.addColorStop(1, amber ? "#ffe6a0" : "#caefb2");
   ctx.beginPath();
   ctx.arc(x, y, r, 0, 2 * Math.PI);
   ctx.fillStyle = glass;
