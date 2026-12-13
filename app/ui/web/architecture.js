@@ -1,175 +1,165 @@
-// Extruded outline glyphs: actual projected vertices, with a different view for each level.
-const glyphs = {
-  H: [
-    [0, 0],
-    [1, 0],
-    [1, 2.1],
-    [3, 2.1],
-    [3, 0],
-    [4, 0],
-    [4, 5],
-    [3, 5],
-    [3, 3],
-    [1, 3],
-    [1, 5],
-    [0, 5],
-  ],
-  A: [
-    [0, 5],
-    [1.5, 0],
-    [2.5, 0],
-    [4, 5],
-    [3, 5],
-    [2.5, 3.5],
-    [1.5, 3.5],
-    [1, 5],
-  ],
-  N: [
-    [0, 5],
-    [0, 0],
-    [1, 0],
-    [3, 3.3],
-    [3, 0],
-    [4, 0],
-    [4, 5],
-    [3, 5],
-    [1, 1.7],
-    [1, 5],
-  ],
-  Z: [
-    [0, 0],
-    [4, 0],
-    [4, 1],
-    [1.2, 4],
-    [4, 4],
-    [4, 5],
-    [0, 5],
-    [0, 4],
-    [2.8, 1],
-    [0, 1],
-  ],
-  I: [
-    [0, 0],
-    [3, 0],
-    [3, 1],
-    [2, 1],
-    [2, 4],
-    [3, 4],
-    [3, 5],
-    [0, 5],
-    [0, 4],
-    [1, 4],
-    [1, 1],
-    [0, 1],
-  ],
-  Y: [
-    [0, 0],
-    [1.1, 0],
-    [2, 1.9],
-    [2.9, 0],
-    [4, 0],
-    [2.5, 3],
-    [2.5, 5],
-    [1.5, 5],
-    [1.5, 3],
-  ],
-  O: [
-    [0, 1],
-    [1, 0],
-    [3, 0],
-    [4, 1],
-    [4, 4],
-    [3, 5],
-    [1, 5],
-    [0, 4],
-  ],
-  U: [
-    [0, 0],
-    [1, 0],
-    [1, 3.8],
-    [1.6, 4.2],
-    [2.4, 4.2],
-    [3, 3.8],
-    [3, 0],
-    [4, 0],
-    [4, 4],
-    [3, 5],
-    [1, 5],
-    [0, 4],
-  ],
-};
-let pose = 0,
-  frame = 0;
-export function architecture(container, level = 0) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const start = pose,
-    target = [0, 0.65, 1.25, 1.8][level] || 0,
-    began = performance.now();
-  cancelAnimationFrame(frame);
-  function draw(now) {
-    const progress = reduced ? 1 : Math.min(1, (now - began) / 750);
-    pose = start + (target - start) * (1 - Math.pow(1 - progress, 3));
-    const angle = -0.17 + pose * 0.16;
-    const project = ([x, y, z]) => {
-      const centered = x - 15;
-      const xx = centered * Math.cos(angle) - z * Math.sin(angle);
-      const zz = centered * Math.sin(angle) + z * Math.cos(angle);
-      return [155 + xx * 8 + zz * 3.6, 102 + y * 6.6 - zz * 3.8];
-    };
-    const points = (vs) =>
-      vs
-        .map((v) =>
-          project(v)
-            .map((n) => n.toFixed(2))
-            .join(","),
-        )
-        .join(" ");
-    let svg = "";
-    for (let x = -1; x <= 32; x += 3)
-      svg += `<polyline points="${points([
-        [x, 5, 0],
-        [x, 5, 13],
-      ])}" opacity=".12"/>`;
-    for (let z = 0; z <= 13; z += 3)
-      svg += `<polyline points="${points([
-        [-1, 5, z],
-        [32, 5, z],
-      ])}" opacity=".12"/>`;
-    function word(text, x, z) {
-      for (const ch of text) {
-        const shape = glyphs[ch];
-        const front = shape.map(([a, b]) => [x + a, b, z]);
-        const back = shape.map(([a, b]) => [x + a, b, z + 1.4]);
-        svg += `<polygon points="${points(back)}" opacity=".35"/>`;
-        front.forEach((v, i) => {
-          svg += `<polyline points="${points([v, back[i]])}" opacity=".45"/>`;
-        });
-        svg += `<polygon points="${points(front)}" fill="var(--bg)" fill-opacity=".7"/>`;
-        if (ch === "O")
-          svg += `<polygon points="${points([
-            [x + 1, 1.1, z],
-            [x + 3, 1.1, z],
-            [x + 3, 3.9, z],
-            [x + 1, 3.9, z],
-          ])}"/>`;
-        if (ch === "A")
-          svg += `<polygon points="${points([
-            [x + 1.7, 2.6, z],
-            [x + 2.3, 2.6, z],
-            [x + 2, 1.4, z],
-          ])}"/>`;
-        x += ch === "I" ? 4 : 5;
+// A height field viewed at a grazing angle. Draw the far contours first so
+// denser folds take on more colour without needing WebGL or texture assets.
+export function architecture(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return { available: false, setPaused() {} };
+
+  const tau = Math.PI * 2;
+  const { sin, cos, exp } = Math;
+  let width, height, dark, rows, columns, inks, mesh;
+  let paused = true, inView = true, frame = 0, previous = 0, time = 0;
+  let pointer = 0, tilt = 0;
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio, 2, 3200 / width);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    rows = width < 720 ? 44 : 72;
+    columns = Math.min(192, Math.ceil(width / 7));
+    mesh = Array.from({ length: rows + 1 }, () => new Float32Array((columns + 1) * 2));
+    dark = document.documentElement.dataset.theme === "dark";
+    inks = (dark
+      ? [["#5484ff", "#24dcff", "#576cff", "#c58aff", "#46baff"],
+         ["#3052f8", "#3381ff", "#845eff", "#697dff", "#6168ff"]]
+      : [["#88baff", "#32aafa", "#344bff", "#9860ff", "#2a92ff"],
+         ["#96cdff", "#3386ff", "#653cf2", "#5673ff", "#6d89ff"]]
+    ).map((colors) => {
+      const ink = ctx.createLinearGradient(width * 0.2, 0, width, 0);
+      colors.forEach((color, i) => ink.addColorStop(i / (colors.length - 1), color));
+      return ink;
+    });
+    draw();
+  }
+
+  // Coordinates are relative to a 360px high strip, including the part
+  // refracted through the top of the workspace.
+  function project(x, z, line, offset) {
+    const u = x - 0.65 - 0.09 * (z - 0.5) - tilt * 0.018;
+    const crest = 151 * exp(-50 * u * u) * (0.79 + 0.21 * cos(6 * z - 2 + time));
+    const ripple = 32 * sin(19 * x - 5 * z + time) + 20 * cos(10 * x + 7 * z - time * 0.68);
+    const y = 222 + z * 128 - crest - ripple
+      - 32 * exp(-95 * (x - 0.31) ** 2)
+      - 88 * exp(-48 * (x - 1.05) ** 2) - 18 * sin(28 * x + 2 * z + 0.6 * time);
+    const scale = 1 / (1.1 - z * 0.2);
+    line[offset] = width * (0.64 + (x - 0.64) * scale);
+    line[offset + 1] = height * (0.64 + (y / 360 - 0.64) * scale);
+  }
+
+  function bead(x, y, r, violet) {
+    const aura = ctx.createRadialGradient(x, y, 0, x, y, r * 3.6);
+    aura.addColorStop(0, dark ? "#84bfff99" : "#ffffffee");
+    aura.addColorStop(1, "#9db5ff00");
+    ctx.fillStyle = aura;
+    ctx.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+    const glass = ctx.createRadialGradient(x - r * 0.35, y - r * 0.48, 0, x, y, r);
+    glass.addColorStop(0, "#ffffff");
+    glass.addColorStop(0.16, "#edfaff");
+    glass.addColorStop(0.42, violet ? "#be9dff" : "#80d8ff");
+    glass.addColorStop(0.77, violet ? "#7340f2" : "#275cff");
+    glass.addColorStop(1, "#a9eaff");
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, tau);
+    ctx.fillStyle = glass;
+    ctx.fill();
+    ctx.strokeStyle = "#ffffffcc";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i <= rows; i++) {
+      const z = i / rows;
+      const line = mesh[i];
+      ctx.beginPath();
+      for (let j = 0; j <= columns; j++) {
+        const k = 2 * j;
+        project(0.1 + j / columns, z, line, k);
+        ctx.lineTo(line[k], line[k + 1]);
+      }
+      ctx.strokeStyle = i % 6 === 0 ? "#fff" : inks[i < rows / 2 ? 0 : 1];
+      ctx.globalAlpha = 0.4 + 0.36 * sin(Math.PI * z);
+      ctx.lineWidth = i % 6 === 0 ? 1 : 0.72;
+      ctx.stroke();
+      if (i % 4 === 0) {
+        ctx.lineTo(width + 20, height);
+        ctx.lineTo(0, height);
+        ctx.fillStyle = inks[1];
+        ctx.globalAlpha = dark ? 0.049 : 0.068;
+        ctx.fill();
       }
     }
-    word("HANZHI", 0, 7);
-    word("YOU", 13, 0);
-    svg += `<polyline points="${points([
-      [-1, 5, 0],
-      [-1, 5, 13],
-      [32, 5, 13],
-    ])}" opacity=".35"/>`;
-    container.innerHTML = `<svg viewBox="0 0 320 165" role="img" aria-label="Hanzhi YOU — architectural lettering"><g fill="none" stroke="currentColor" stroke-width=".65" stroke-linejoin="round">${svg}</g><text x="300" y="159" text-anchor="end" fill="currentColor" style="font:italic 12px Baskerville,serif;letter-spacing:1px">Hanzhi YOU</text></svg>`;
-    if (progress < 1) frame = requestAnimationFrame(draw);
+    // Weft lines and bright samples travel with the surface.
+    ctx.globalAlpha = dark ? 0.25 : 0.47;
+    ctx.beginPath();
+    for (let j = 0; j <= columns; j += 2) {
+      const k = 2 * j;
+      ctx.moveTo(mesh[0][k], mesh[0][k + 1]);
+      for (let i = 1; i <= rows; i++) ctx.lineTo(mesh[i][k], mesh[i][k + 1]);
+    }
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 0.65;
+    ctx.stroke();
+    ctx.globalAlpha = 0.85;
+    ctx.fillStyle = "#fff";
+    for (let i = 0; i <= rows; i += 4) {
+      for (let j = 0; j <= columns; j += 4) {
+        const x = mesh[i][2 * j], y = mesh[i][2 * j + 1];
+        const r = 0.9 + 0.65 * sin(0.27 * j + i + time * 3);
+        ctx.fillRect(x, y, r, r);
+      }
+    }
+    ctx.globalAlpha = 1;
+    // A dashed, elevated orbit follows the crest.
+    const orbit = (x) => [
+      width * x,
+      height * (0.46 - 0.18 * cos((x - 0.7) * 10 + sin(time * 0.8) * 0.8) + tilt * (x - 0.7) * 0.1),
+    ];
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) ctx.lineTo(...orbit(0.25 + i / 160));
+    ctx.setLineDash([2, 5]);
+    ctx.strokeStyle = dark ? "#afccff88" : "#5166d680";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (const [x, size] of [[0.416, 5], [0.55, 8], [0.714, 13], [0.874, 5]]) {
+      if (width < 720 && x < 0.5) continue;
+      bead(...orbit(x + 0.012 * sin(time + x * 6)), size * height / 360, x > 0.7);
+    }
   }
-  frame = requestAnimationFrame(draw);
+
+  function animate(now) {
+    if (now - previous >= 1000 / 24) {
+      time += Math.min(now - previous, 100) * 0.00027;
+      previous = now;
+      tilt += (pointer - tilt) * 0.08;
+      draw();
+    }
+    frame = requestAnimationFrame(animate);
+  }
+  function schedule() {
+    cancelAnimationFrame(frame);
+    if (!paused && !document.hidden && inView) frame = requestAnimationFrame(animate);
+  }
+  window.addEventListener("pointermove", (event) => {
+    if (!paused && event.pointerType === "mouse") pointer = 2 * event.clientX / width - 1;
+  });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    schedule();
+  }).observe(canvas);
+  new ResizeObserver(resize).observe(canvas);
+  document.addEventListener("ara-theme-change", resize);
+  document.addEventListener("visibilitychange", schedule);
+  resize();
+  return {
+    available: true,
+    setPaused(value) {
+      paused = value;
+      schedule();
+    },
+  };
 }
