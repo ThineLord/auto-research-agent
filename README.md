@@ -12,7 +12,7 @@ Auto Research Agent runs **Draft → Review → Revise → Judge** with local Ol
 
 ![Research workspace with task editor, run controls and saved results](app/docs/assets/workspace-en.png)
 
-*The local dashboard, showing a synthetic demo task. Scores are model feedback, not research validation.*
+*Light mode with a public demo task. The score and outputs come from an offline simulation.*
 
 ## Three steps
 

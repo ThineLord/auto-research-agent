@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Redesign the bilingual dashboard with top navigation, a wider editor, compact run controls and a responsive progress summary. Light and dark themes share a textured glass surface and a locally drawn landscape. The animation can be paused and respects reduced motion.
+
 ## [0.3.1] - 2026-11-26
 
 - Update dependencies affected by published advisories. Python 3.11+ uses patched Pillow 13. Python 3.10 retains compatibility with Pillow 12.3.0 and its documented upstream image-processing advisories.

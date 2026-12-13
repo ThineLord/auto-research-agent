@@ -1,175 +1,146 @@
-// Extruded outline glyphs: actual projected vertices, with a different view for each level.
-const glyphs = {
-  H: [
-    [0, 0],
-    [1, 0],
-    [1, 2.1],
-    [3, 2.1],
-    [3, 0],
-    [4, 0],
-    [4, 5],
-    [3, 5],
-    [3, 3],
-    [1, 3],
-    [1, 5],
-    [0, 5],
-  ],
-  A: [
-    [0, 5],
-    [1.5, 0],
-    [2.5, 0],
-    [4, 5],
-    [3, 5],
-    [2.5, 3.5],
-    [1.5, 3.5],
-    [1, 5],
-  ],
-  N: [
-    [0, 5],
-    [0, 0],
-    [1, 0],
-    [3, 3.3],
-    [3, 0],
-    [4, 0],
-    [4, 5],
-    [3, 5],
-    [1, 1.7],
-    [1, 5],
-  ],
-  Z: [
-    [0, 0],
-    [4, 0],
-    [4, 1],
-    [1.2, 4],
-    [4, 4],
-    [4, 5],
-    [0, 5],
-    [0, 4],
-    [2.8, 1],
-    [0, 1],
-  ],
-  I: [
-    [0, 0],
-    [3, 0],
-    [3, 1],
-    [2, 1],
-    [2, 4],
-    [3, 4],
-    [3, 5],
-    [0, 5],
-    [0, 4],
-    [1, 4],
-    [1, 1],
-    [0, 1],
-  ],
-  Y: [
-    [0, 0],
-    [1.1, 0],
-    [2, 1.9],
-    [2.9, 0],
-    [4, 0],
-    [2.5, 3],
-    [2.5, 5],
-    [1.5, 5],
-    [1.5, 3],
-  ],
-  O: [
-    [0, 1],
-    [1, 0],
-    [3, 0],
-    [4, 1],
-    [4, 4],
-    [3, 5],
-    [1, 5],
-    [0, 4],
-  ],
-  U: [
-    [0, 0],
-    [1, 0],
-    [1, 3.8],
-    [1.6, 4.2],
-    [2.4, 4.2],
-    [3, 3.8],
-    [3, 0],
-    [4, 0],
-    [4, 4],
-    [3, 5],
-    [1, 5],
-    [0, 4],
-  ],
-};
-let pose = 0,
-  frame = 0;
-export function architecture(container, level = 0) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const start = pose,
-    target = [0, 0.65, 1.25, 1.8][level] || 0,
-    began = performance.now();
-  cancelAnimationFrame(frame);
-  function draw(now) {
-    const progress = reduced ? 1 : Math.min(1, (now - began) / 750);
-    pose = start + (target - start) * (1 - Math.pow(1 - progress, 3));
-    const angle = -0.17 + pose * 0.16;
-    const project = ([x, y, z]) => {
-      const centered = x - 15;
-      const xx = centered * Math.cos(angle) - z * Math.sin(angle);
-      const zz = centered * Math.sin(angle) + z * Math.cos(angle);
-      return [155 + xx * 8 + zz * 3.6, 102 + y * 6.6 - zz * 3.8];
-    };
-    const points = (vs) =>
-      vs
-        .map((v) =>
-          project(v)
-            .map((n) => n.toFixed(2))
-            .join(","),
-        )
-        .join(" ");
-    let svg = "";
-    for (let x = -1; x <= 32; x += 3)
-      svg += `<polyline points="${points([
-        [x, 5, 0],
-        [x, 5, 13],
-      ])}" opacity=".12"/>`;
-    for (let z = 0; z <= 13; z += 3)
-      svg += `<polyline points="${points([
-        [-1, 5, z],
-        [32, 5, z],
-      ])}" opacity=".12"/>`;
-    function word(text, x, z) {
-      for (const ch of text) {
-        const shape = glyphs[ch];
-        const front = shape.map(([a, b]) => [x + a, b, z]);
-        const back = shape.map(([a, b]) => [x + a, b, z + 1.4]);
-        svg += `<polygon points="${points(back)}" opacity=".35"/>`;
-        front.forEach((v, i) => {
-          svg += `<polyline points="${points([v, back[i]])}" opacity=".45"/>`;
-        });
-        svg += `<polygon points="${points(front)}" fill="var(--bg)" fill-opacity=".7"/>`;
-        if (ch === "O")
-          svg += `<polygon points="${points([
-            [x + 1, 1.1, z],
-            [x + 3, 1.1, z],
-            [x + 3, 3.9, z],
-            [x + 1, 3.9, z],
-          ])}"/>`;
-        if (ch === "A")
-          svg += `<polygon points="${points([
-            [x + 1.7, 2.6, z],
-            [x + 2.3, 2.6, z],
-            [x + 2, 1.4, z],
-          ])}"/>`;
-        x += ch === "I" ? 4 : 5;
-      }
-    }
-    word("HANZHI", 0, 7);
-    word("YOU", 13, 0);
-    svg += `<polyline points="${points([
-      [-1, 5, 0],
-      [-1, 5, 13],
-      [32, 5, 13],
-    ])}" opacity=".35"/>`;
-    container.innerHTML = `<svg viewBox="0 0 320 165" role="img" aria-label="Hanzhi YOU — architectural lettering"><g fill="none" stroke="currentColor" stroke-width=".65" stroke-linejoin="round">${svg}</g><text x="300" y="159" text-anchor="end" fill="currentColor" style="font:italic 12px Baskerville,serif;letter-spacing:1px">Hanzhi YOU</text></svg>`;
-    if (progress < 1) frame = requestAnimationFrame(draw);
+// Project a height field at a grazing angle. Retain the two depth ranges
+// and the orbit separately so motion never needs to re-tessellate the mesh.
+export function architecture(container) {
+  const layers = ["far", "near", "orbit"].map((name) => {
+    const canvas = document.createElement("canvas");
+    canvas.className = name;
+    container.append(canvas);
+    return canvas.getContext("2d");
+  });
+  if (layers.some((ctx) => !ctx)) return { available: false, setPaused() {} };
+
+  let paused = true, inView = true;
+  function syncMotion() {
+    container.classList.toggle("still", paused || document.hidden || !inView);
   }
-  frame = requestAnimationFrame(draw);
+  function paint() {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(window.devicePixelRatio, 2, 3200 / width);
+    const dark = document.documentElement.dataset.theme === "dark";
+    for (const ctx of layers) {
+      ctx.canvas.width = Math.round(width * ratio);
+      ctx.canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    const inks = (dark
+      ? [["#97ce88", "#88d598", "#e7bc64", "#f8a852", "#cbe997"],
+         ["#48865e", "#56a77b", "#be8337", "#b67530", "#648d4c"]]
+      : [["#90b776", "#529a60", "#22704b", "#d1842e", "#6a924d"],
+         ["#a7c47c", "#579866", "#337750", "#c98731", "#94a455"]]
+    ).map((colors) => {
+      const ink = layers[0].createLinearGradient(width * 0.2, 0, width, 0);
+      colors.forEach((color, i) => ink.addColorStop(i / (colors.length - 1), color));
+      return ink;
+    });
+
+    const rows = width < 720 ? 44 : 72;
+    const columns = Math.min(192, Math.ceil(width / 7));
+    const mesh = Array.from({ length: rows + 1 }, (_, i) =>
+      Array.from({ length: columns + 1 }, (_, j) =>
+        project(0.1 + j / columns, i / rows, width, height)));
+    drawSurface(layers[0], mesh, 0, rows / 2, inks, dark, width, height);
+    drawSurface(layers[1], mesh, rows / 2, rows + 1, inks, dark, width, height);
+    drawOrbit(layers[2], width, height, dark);
+  }
+
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncMotion();
+  }).observe(container);
+  new ResizeObserver(paint).observe(container);
+  document.addEventListener("ara-theme-change", paint);
+  document.addEventListener("visibilitychange", syncMotion);
+  return {
+    available: true,
+    setPaused(value) {
+      paused = value;
+      syncMotion();
+    },
+  };
+}
+
+function project(x, z, width, height) {
+  const { sin, cos, exp } = Math;
+  const u = x - 0.65 - 0.09 * (z - 0.5);
+  const crest = 151 * exp(-50 * u * u) * (0.79 + 0.21 * cos(6 * z - 2));
+  const ripple = 32 * sin(19 * x - 5 * z) + 20 * cos(10 * x + 7 * z);
+  const y = 222 + z * 128 - crest - ripple
+    - 32 * exp(-95 * (x - 0.31) ** 2)
+    - 88 * exp(-48 * (x - 1.05) ** 2) - 18 * sin(28 * x + 2 * z);
+  const scale = 1 / (1.1 - z * 0.2);
+  return [width * (0.64 + (x - 0.64) * scale), height * (0.64 + (y / 360 - 0.64) * scale)];
+}
+
+function drawSurface(ctx, mesh, start, end, inks, dark, width, height) {
+  const ink = inks[start === 0 ? 0 : 1];
+  for (let i = start; i < end; i++) {
+    ctx.beginPath();
+    for (const [x, y] of mesh[i]) ctx.lineTo(x, y);
+    ctx.strokeStyle = i % 6 === 0 ? "#fff" : ink;
+    ctx.globalAlpha = 0.4 + 0.36 * Math.sin(Math.PI * i / (mesh.length - 1));
+    ctx.lineWidth = i % 6 === 0 ? 1 : 0.72;
+    ctx.stroke();
+    if (i % 4 === 0) {
+      ctx.lineTo(width + 20, height);
+      ctx.lineTo(0, height);
+      ctx.fillStyle = inks[1];
+      ctx.globalAlpha = dark ? 0.049 : 0.068;
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha = dark ? 0.25 : 0.47;
+  ctx.beginPath();
+  for (let j = 0; j < mesh[0].length; j += 2) {
+    ctx.moveTo(...mesh[start][j]);
+    for (let i = start + 1; i < end; i++) ctx.lineTo(...mesh[i][j]);
+  }
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 0.65;
+  ctx.stroke();
+  ctx.globalAlpha = 0.85;
+  ctx.fillStyle = "#fff";
+  for (let i = start; i < end; i += 4) {
+    for (let j = 0; j < mesh[i].length; j += 4) {
+      const r = 0.9 + 0.65 * Math.sin(0.27 * j + i);
+      ctx.fillRect(...mesh[i][j], r, r);
+    }
+  }
+}
+
+function drawOrbit(ctx, width, height, dark) {
+  const orbit = (x) => [width * x, height * (0.46 - 0.18 * Math.cos((x - 0.7) * 10))];
+  ctx.beginPath();
+  for (let i = 0; i <= 120; i++) ctx.lineTo(...orbit(0.25 + i / 160));
+  ctx.setLineDash([2, 5]);
+  ctx.strokeStyle = dark ? "#fadaa688" : "#765d2b85";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  for (const [x, size] of [[0.416, 5], [0.55, 8], [0.714, 13], [0.874, 5]]) {
+    if (width < 720 && x < 0.5) continue;
+    bead(ctx, ...orbit(x), size * height / 360, x > 0.7, dark);
+  }
+}
+
+function bead(ctx, x, y, r, amber, dark) {
+  const aura = ctx.createRadialGradient(x, y, 0, x, y, r * 3.6);
+  aura.addColorStop(0, dark ? "#ffce7899" : "#ffffffee");
+  aura.addColorStop(1, "#ffcf7a00");
+  ctx.fillStyle = aura;
+  ctx.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+  const glass = ctx.createRadialGradient(x - r * 0.35, y - r * 0.48, 0, x, y, r);
+  glass.addColorStop(0, "#ffffff");
+  glass.addColorStop(0.16, "#fffcec");
+  glass.addColorStop(0.42, amber ? "#ffd783" : "#a4e1a4");
+  glass.addColorStop(0.77, amber ? "#b96512" : "#28724d");
+  glass.addColorStop(1, amber ? "#ffe6a0" : "#caefb2");
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.fillStyle = glass;
+  ctx.fill();
+  ctx.strokeStyle = "#ffffffcc";
+  ctx.lineWidth = 1;
+  ctx.stroke();
 }

@@ -21,10 +21,12 @@ Open [the local dashboard](http://127.0.0.1:8501/). Reuse existing `config.yaml`
 | --- | --- |
 | Workspace | Edit a task and research memory, control a run, inspect progress |
 | Outputs | Read saved Markdown, JSON, and logs |
-| Run analytics | Inspect scores, timing, metadata, and comparisons |
+| Analytics | Inspect scores, timing, metadata, and comparisons |
 | Settings | Choose model settings and appearance; access workspace tools |
 
-Language and appearance preferences persist in the browser. Starting the dashboard does not start research. A normal run saves the edited inputs before starting.
+Use the top bar to switch languages or choose Light, Dark, or System. Pause or resume the animated background with the round button beside the landscape. The browser remembers these preferences. When your device requests reduced motion, the landscape stays still and the button is hidden.
+
+Opening the dashboard leaves research idle. Starting a normal run saves your edited inputs first.
 
 ## Try the workflow without a model
 

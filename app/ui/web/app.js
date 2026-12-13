@@ -11,12 +11,25 @@ const e = (value) =>
       ],
   );
 const paths = {
-  logo: "M5 26V10l11-6 11 6v16M5 10l11 7 11-7M16 17v14M10 7v16m12-16v16",
+  task: "M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7 M9 15l1-4 9-9 3 3-9 9zM17 4l3 3",
+  memory: "M4 6a8 3.5 0 1 0 16 0A8 3.5 0 1 0 4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0",
+  cube: "m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5",
+  plus: "M5 12h14M12 5v14",
+  pause: "M9 6v12m6-12v12",
+  down: "m6 9 6 6 6-6",
+  right: "m9 6 6 6-6 6",
+  mode: "M3 12h4m4 0h10M7 9v6M3 5h10m4 0h4M13 2v6M3 19h12m4 0h2M15 16v6",
+  checkpoint: "M4 12a8 8 0 1 0 2.4-5.7L3 10m0-6v6h6m3-2v4l3 2",
+  save: "M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v6h9V3M7 21v-7h10v7",
+  layers: "m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",
+  trophy: "M7 3h10v6a5 5 0 0 1-10 0zM7 5H3c0 5 2 7 5 7m9-7h4c0 5-2 7-5 7m-4 2v5m-4 2h8",
+  pulse: "M2 12h5l3-9 4 18 3-9h5",
   dashboard: "M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z",
   outputs: "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5",
   analytics: "M3 3v18h18M7 16v-4m5 4V7m5 9V4",
   settings: "M4 7h16M4 17h16M8 4v6m8 4v6",
-  chevron: "m14 6-6 6 6 6",
+  connections: "M9 14a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2M15 10a4 4 0 0 0-6 0l-5 5a4 4 0 0 0 6 6l2-2",
+  tools: "M4 5h16v14H4zM8 10l2 2-2 2m5 0h3",
   arrow: "M4 12h16m-6-6 6 6-6 6",
   sun: "M12 3V1m0 22v-2M3 12H1m22 0h-2M5 5 3.5 3.5M19 19l1.5 1.5M5 19l-1.5 1.5M19 5l1.5-1.5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
   system: "M3 4h18v13H3zM8 21h8m-4-4v4",
@@ -24,7 +37,7 @@ const paths = {
   language:
     "M3 5h12M9 2v3M5 5c0 7 7 10 7 10M13 5c0 6-8 11-10 11M14 21l4-10 4 10m-6-4h4",
   play: "m8 5 11 7-11 7z",
-  stop: "M7 5v14M17 5v14",
+  stop: "M6 6h12v12H6z",
   resume: "M4 11a8 8 0 1 1 2 7M4 4v7h7",
   expand: "M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6",
   check: "m5 12 4 4L19 6",
@@ -32,37 +45,35 @@ const paths = {
   log: "M4 5h16M4 10h10M4 15h16M4 20h10",
   download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
   refresh: "M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5",
-  folder: "M3 5h7l2 3h9v12H3z",
+  folder: "M4 5h6l2 3h8a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 4 5z",
   info: "M12 11v6m0-10v.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
 };
 const icon = (name) =>
-  `<svg viewBox="0 0 ${name === "logo" ? "32 34" : "24 24"}" aria-hidden="true" class="icon"><path d="${paths[name] || paths.outputs}"/></svg>`;
+  `<svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="${paths[name] || paths.outputs}"/></svg>`;
 const copy = {
   zh: {
     dashboard: "工作台",
-    outputs: "研究产出",
-    analytics: "运行分析",
+    outputs: "研究成果",
+    analytics: "分析",
     settings: "设置",
-    research: "研究",
     local: "本地工作区",
-    collapse: "收起边栏",
-    expand: "展开边栏",
+    skip: "跳至内容",
+    navigation: "主导航",
+    newProject: "新建研究",
+    pauseMotion: "暂停背景动画",
+    playMotion: "播放背景动画",
     light: "浅色模式",
     dark: "深色模式",
     system: "跟随系统",
     appearance: "外观",
     theme: "主题模式",
-    themeHelp: "选择适合你的外观，立即生效并保存在此浏览器。",
-    systemHelp: "随系统外观自动切换浅色与深色。",
-    lightHelp: "温润浅色，适合明亮环境。",
-    darkHelp: "柔和深色，适合低光环境。",
     themeCurrent: "当前外观：{mode}",
-    language: "切换为 English",
+    language: "Switch to English",
     brief: "研究任务",
     memory: "研究记忆",
     saved: "已保存",
-    unsaved: "有未保存的修改",
-    save: "保存修改",
+    unsaved: "未保存",
+    save: "保存",
     input_conflict: "文件已被其他操作更新。请比较版本后选择如何处理；你的草稿仍保留。",
     input_busy: "项目正在运行或保存，请停止运行后重试。草稿已保留。",
     input_recovery_pending: "项目有待恢复的写入，请先恢复运行，再保存输入。",
@@ -70,31 +81,24 @@ const copy = {
     replaceInputs: "用我的草稿替换冲突字段",
     serverVersion: "最新保存的版本",
     myVersion: "我的草稿",
-    run: "运行",
+    run: "运行控制",
     idle: "待机",
     active: "运行中",
-    model: "当前模型",
     start: "开始研究",
     resume: "继续",
     stop: "安全停止",
     logs: "运行日志",
-    checkpoint: "检查点详情",
+    checkpoint: "检查点",
     stage: "当前阶段",
-    round: "已进行轮次",
-    score: "最佳评分",
+    round: "轮次",
+    score: "最高分",
     configure: "配置模型",
     keyHint: "需要先在设置中配置 Gemini API 密钥。",
     noData: "暂无可用分析数据",
     noDataHelp: "完成一次研究运行后，评分、耗时与结果将显示在这里。",
-    viewOutputs: "浏览研究产出",
-    ready: "研究任务与运行状态",
-    readyOutputs: "文稿、报告与运行记录",
-    readyAnalytics: "评分、资源使用与运行比较",
-    readySettings: "模型、研究策略与本地工具",
+    viewOutputs: "浏览研究成果",
     close: "关闭",
     fullEditor: "展开编辑器",
-    emptyOutput: "尚未生成",
-    emptyOutputHelp: "该文件会在相应研究步骤完成后出现。",
     download: "下载原始文件",
     source: "源文件",
     rendered: "阅读",
@@ -144,7 +148,6 @@ const copy = {
     tokens: "Token 估计",
     comparison: "运行比较",
     metadata: "运行元数据",
-    allOutputs: "全部研究产出",
     loading: "正在载入…",
     network: "连接失败，请检查本地服务。",
     done: "操作已完成",
@@ -170,7 +173,6 @@ const copy = {
     noProject: "没有可用项目",
     error: "操作失败",
     offline: "连接中断",
-    modelsHelp: "模型的下载、检查与删除集中在这里。",
     estimated: "估计值",
     updated: "自动刷新",
     emptyCompare: "还没有可比较的运行。",
@@ -179,29 +181,27 @@ const copy = {
   },
   en: {
     dashboard: "Workspace",
-    outputs: "Research outputs",
-    analytics: "Run analytics",
+    outputs: "Outputs",
+    analytics: "Analytics",
     settings: "Settings",
-    research: "Research",
     local: "Local workspace",
-    collapse: "Collapse sidebar",
-    expand: "Expand sidebar",
+    skip: "Skip to content",
+    navigation: "Main navigation",
+    newProject: "New research",
+    pauseMotion: "Pause animation",
+    playMotion: "Play animation",
     light: "Light mode",
     dark: "Dark mode",
-    system: "Use system setting",
+    system: "System",
     appearance: "Appearance",
     theme: "Color theme",
-    themeHelp: "Choose your appearance. Changes apply immediately and stay in this browser.",
-    systemHelp: "Automatically match your system’s light or dark appearance.",
-    lightHelp: "Warm, light tones for bright spaces.",
-    darkHelp: "Soft, dark tones for low light.",
     themeCurrent: "Current appearance: {mode}",
     language: "切换为中文",
-    brief: "Research task",
-    memory: "Research memory",
+    brief: "Task",
+    memory: "Memory",
     saved: "Saved",
     unsaved: "Unsaved changes",
-    save: "Save changes",
+    save: "Save",
     input_conflict: "Files changed elsewhere. Compare versions before choosing; your draft is preserved.",
     input_busy: "The project is running or saving. Stop the run and retry; your draft is preserved.",
     input_recovery_pending: "A pending write needs recovery. Resume the run before saving inputs.",
@@ -209,16 +209,15 @@ const copy = {
     replaceInputs: "Replace conflicting fields with my draft",
     serverVersion: "Latest saved version",
     myVersion: "My draft",
-    run: "Run",
+    run: "Run controls",
     idle: "Idle",
     active: "Running",
-    model: "Selected model",
     start: "Start research",
     resume: "Resume",
     stop: "Safe stop",
     logs: "Run logs",
-    checkpoint: "Checkpoint details",
-    stage: "Current stage",
+    checkpoint: "Checkpoint",
+    stage: "Stage",
     round: "Rounds",
     score: "Best score",
     configure: "Configure model",
@@ -226,15 +225,8 @@ const copy = {
     noData: "No analytics available",
     noDataHelp: "Scores, timing and results will appear after a research run.",
     viewOutputs: "Browse outputs",
-    ready: "Research task and run status",
-    readyOutputs: "Drafts, reports and run records",
-    readyAnalytics: "Scores, resource use and run comparisons",
-    readySettings: "Models, research strategy and local tools",
     close: "Close",
     fullEditor: "Expand editor",
-    emptyOutput: "Not generated yet",
-    emptyOutputHelp:
-      "This file will appear when the corresponding research step finishes.",
     download: "Download original",
     source: "Source",
     rendered: "Read",
@@ -287,7 +279,6 @@ const copy = {
     tokens: "Token estimates",
     comparison: "Run comparison",
     metadata: "Run metadata",
-    allOutputs: "All research outputs",
     loading: "Loading…",
     network: "Connection failed. Check the local server.",
     done: "Operation completed",
@@ -314,7 +305,6 @@ const copy = {
     noProject: "No projects available",
     error: "Operation failed",
     offline: "Disconnected",
-    modelsHelp: "Download, inspect and remove your local models in one place.",
     estimated: "Estimated",
     updated: "Auto refresh",
     emptyCompare: "No runs available for comparison.",
@@ -344,7 +334,6 @@ function savePreference(key, value) {
 }
 let state = {
   lang: readPreference("ara-language") || "zh",
-  collapsed: readPreference("ara-collapsed") === "true",
   page: "dashboard",
   editor: "task",
   setting: "connections",
@@ -377,9 +366,10 @@ function localizedStage(stage) {
   if (stage === "Idle") return t("stage_idle");
   if (stage === "starting") return t("stage_starting");
   if (stage === "starting round") return t("stage_starting_round");
-  if (stage.startsWith("after "))
-    return t("stage_after_agent", { agent: stage.slice(6) });
-  return stage;
+  const agent = stage.startsWith("after ") ? stage.slice(6) : stage;
+  const labels = { draft: "起草", review: "审查", revise: "修改", judge: "评分" };
+  const name = state.lang === "zh" && Object.hasOwn(labels, agent) ? labels[agent] : agent;
+  return stage === agent ? name : t("stage_after_agent", { agent: name });
 }
 function toast(text, error = false) {
   const node = $("#notice");
@@ -443,11 +433,30 @@ function field(label, control, full = false) {
 }
 const themeIcon = (mode) => ({ system: "system", light: "sun", dark: "moon" })[mode];
 function themeOptions(group, detailed = false) {
-  return `<div class="theme-options ${detailed ? "theme-cards" : ""}" role="radiogroup" aria-label="${t("theme")}">${["system", "light", "dark"].map((mode) => `<label class="theme-option"><input type="radio" name="${group}" value="${mode}" data-theme-preference ${window.ARATheme.preference === mode ? "checked" : ""}><span class="theme-option-content">${icon(themeIcon(mode))}<span class="theme-option-copy"><strong>${t(mode)}</strong>${detailed ? `<span>${t(`${mode}Help`)}</span>` : ""}</span><span class="theme-check">${icon("check")}</span></span></label>`).join("")}</div>`;
+  return `<div class="theme-options ${detailed ? "theme-cards" : ""}" role="radiogroup" aria-label="${t("theme")}">
+    ${["system", "light", "dark"].map((mode) => `
+      <label class="theme-option">
+        <input type="radio" name="${group}" value="${mode}" data-theme-preference ${window.ARATheme.preference === mode ? "checked" : ""}>
+        <span class="theme-option-content">
+          ${detailed ? `<span class="theme-preview ${mode}" aria-hidden="true"></span>` : icon(themeIcon(mode))}
+          <span class="theme-option-copy"><strong>${t(mode)}</strong></span>
+          <span class="theme-check">${icon("check")}</span>
+        </span>
+      </label>`).join("")}
+  </div>`;
 }
 function themePicker() {
   const mode = window.ARATheme.preference;
-  return `<details class="theme-picker"><summary class="nav-button" title="${t("theme")}: ${t(mode)}" aria-label="${t("theme")}: ${t(mode)}"><span data-theme-icon>${icon(themeIcon(mode))}</span><span class="nav-label" data-theme-label>${t(mode)}</span></summary><div class="theme-popover"><div class="theme-popover-title">${t("theme")}</div>${themeOptions("sidebar-theme")}</div></details>`;
+  const label = `${t("theme")}: ${t(mode)}`;
+  return `<details class="theme-picker">
+    <summary class="icon-button" title="${label}" aria-label="${label}">
+      <span data-theme-icon>${icon(themeIcon(document.documentElement.dataset.theme))}</span>
+    </summary>
+    <div class="theme-popover">
+      <div class="theme-popover-title">${t("theme")}</div>
+      ${themeOptions("toolbar-theme")}
+    </div>
+  </details>`;
 }
 function syncThemeControls() {
   const mode = window.ARATheme.preference;
@@ -458,8 +467,7 @@ function syncThemeControls() {
   if (summary) {
     summary.title = `${t("theme")}: ${t(mode)}`;
     summary.setAttribute("aria-label", summary.title);
-    $("[data-theme-icon]").innerHTML = icon(themeIcon(mode));
-    $("[data-theme-label]").textContent = t(mode);
+    $("[data-theme-icon]").innerHTML = icon(themeIcon(document.documentElement.dataset.theme));
   }
   if ($("#theme-current"))
     $("#theme-current").textContent = t("themeCurrent", {
@@ -467,15 +475,61 @@ function syncThemeControls() {
     });
 }
 document.addEventListener("ara-theme-change", syncThemeControls);
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let paused = readPreference("ara-paused") === "true";
+const scene = architecture($("#landscape"));
+function syncMotion() {
+  const still = paused || reducedMotion.matches;
+  scene.setPaused(still);
+  const control = $('[data-action="motion"]');
+  if (!control) return;
+  control.hidden = reducedMotion.matches || !scene.available;
+  control.title = t(still ? "playMotion" : "pauseMotion");
+  control.setAttribute("aria-label", control.title);
+  control.innerHTML = icon(still ? "play" : "pause");
+}
+reducedMotion.addEventListener("change", syncMotion);
 function shell() {
   document.documentElement.lang = state.lang;
-  $("#app").className = state.collapsed ? "collapsed" : "";
+  $(".skip-link").textContent = t("skip");
   const nav = ["dashboard", "outputs", "analytics", "settings"];
-  $("#app").innerHTML =
-    `<aside class="sidebar" aria-label="${state.lang === "zh" ? "主导航" : "Main navigation"}"><a href="#dashboard" class="brand" aria-label="Auto research agent">${icon("logo")}<div class="brand-name">Auto research<span>agent</span></div></a><button class="collapse" data-action="collapse" title="${t(state.collapsed || matchMedia("(max-width:920px)").matches ? "expand" : "collapse")}" aria-label="${t(state.collapsed || matchMedia("(max-width:920px)").matches ? "expand" : "collapse")}" aria-expanded="${!state.collapsed && !matchMedia("(max-width:920px)").matches}">${icon("chevron")}</button><nav>${nav.map((n) => `<button class="nav-button" data-nav="${n}" aria-label="${t(n)}" title="${t(n)}" ${state.page === n ? 'aria-current="page"' : ""}>${icon(n)}<span class="nav-label">${t(n)}</span></button>`).join("")}</nav><div class="sidebar-bottom">${themePicker()}<button class="nav-button" data-action="language" title="${t("language")}" aria-label="${t("language")}">${icon("language")}<span class="nav-label">${state.lang === "zh" ? "English" : "中文"}</span></button><div class="local-state"><span class="dot"></span><span>${t("local")}</span></div></div></aside><main id="content" tabindex="-1"><header class="page-header"><div><div class="breadcrumb"><span>${t("research")}</span><span class="slash">/</span><select class="project-select" id="project" aria-label="${t("project_selector")}">${boot.projects.map((p) => `<option ${p === selected ? "selected" : ""}>${e(p)}</option>`).join("")}</select><button class="quiet" data-action="new-project" aria-label="${state.lang === "zh" ? "新建研究" : "New research"}">+</button></div><h1>${t(state.page)}</h1><div class="page-note">${t({ dashboard: "ready", outputs: "readyOutputs", analytics: "readyAnalytics", settings: "readySettings" }[state.page])}</div></div><div class="architecture" id="architecture"></div></header><div id="view"></div><footer class="footer"><span>AUTO RESEARCH AGENT · LOCAL</span><span>Hanzhi YOU</span></footer></main>`;
-  architecture($("#architecture"), nav.indexOf(state.page));
+  $("#app").innerHTML = `
+    <header class="topbar">
+      <div class="bar-inner">
+        <a href="#dashboard" class="brand"><img src="/favicon.svg" width="37" height="37" alt="">Auto Research Agent</a>
+        <nav aria-label="${t("navigation")}">
+          ${nav.map((n) => `<button class="nav-button" data-nav="${n}" aria-label="${t(n)}" ${state.page === n ? 'aria-current="page"' : ""}>${icon(n)}<span>${t(n)}</span></button>`).join("")}
+        </nav>
+        <div class="preferences">
+          <button class="quiet" data-action="language" title="${t("language")}" aria-label="${t("language")}">${icon("language")}${state.lang === "zh" ? "EN" : "中文"}</button>
+          ${themePicker()}
+        </div>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <header class="page-header">
+        <div>
+          <h1>${t(state.page)}</h1>
+          <div class="project-tools">
+            <div class="project-picker">
+              ${icon("folder")}
+              <select id="project" aria-label="${t("project_selector")}" title="${e(selected)}">
+                ${boot.projects.map((p) => `<option ${p === selected ? "selected" : ""}>${e(p)}</option>`).join("")}
+              </select>${icon("down")}
+            </div>
+            <button class="icon-button" data-action="new-project" title="${t("newProject")}" aria-label="${t("newProject")}">${icon("plus")}</button>
+          </div>
+        </div>
+        <button hidden class="icon-button" data-action="motion"></button>
+      </header>
+      <div id="view"></div>
+      <footer class="footer"><span>${icon("system")}${t("local")}</span><span>Hanzhi YOU</span></footer>
+    </main>`;
+  syncMotion();
   renderView();
 }
+
 function renderView() {
   if (!data) {
     $("#view").innerHTML = `<div class="loading">${t("loading")}</div>`;
@@ -494,32 +548,81 @@ function effectiveModel() {
     ? data?.recommendations?.[prefs.free_runner_preset]?.model_id || prefs.model
     : prefs.model;
 }
+function saveLabel(dirty) {
+  return dirty ? `<span class="dot"></span>${t("unsaved")}` : `${icon("check")}${t("saved")}`;
+}
+function runStatus(active) {
+  return `<span class="dot ${active ? "live" : ""}"></span>${t(active ? "active" : "idle")}`;
+}
 function renderDashboard() {
   const draft = drafts[selected],
     p = data.progress,
-    needsKey =
-      prefs.provider === "gemini" && !apiKey && !boot.config.key_available;
-  $("#view").innerHTML =
-    `<div class="workspace-grid"><section><div class="card editor-card"><div class="editor-toolbar"><div class="editor-tabs" role="tablist" aria-label="${t("brief")}">${[
-      ["task", "brief"],
-      ["memory", "memory"],
-    ]
-      .map(
-        ([k, l]) =>
-          `<button role="tab" aria-selected="${state.editor === k}" class="${state.editor === k ? "active" : ""}" data-editor="${k}">${t(l)}</button>`,
-      )
-      .join(
-        "",
-      )}</div><button class="icon-button" data-action="editor" title="${t("fullEditor")}" aria-label="${t("fullEditor")}">${icon("expand")}</button></div><textarea id="editor" aria-label="${t(state.editor === "task" ? "brief" : "memory")}" spellcheck="false" placeholder="${t(state.editor === "task" ? "editorHelp" : "memoryHelp")}">${e(draft[state.editor])}</textarea><div class="editor-footer"><span class="saved-label" id="save-state">${icon("check")}${t(draft.dirty ? "unsaved" : "saved")}</span>${button("save", "save", "", "check")}</div></div><div class="metrics-strip"><div class="metric"><span class="metric-label">${t("stage")}</span><span id="stage" class="metric-value small">${e(localizedStage(p.stage))}</span></div><div class="metric"><span class="metric-label">${t("round")}</span><span id="round" class="metric-value">${e(display(p.round))}</span></div><div class="metric"><span class="metric-label">${t("score")}</span><span id="score" class="metric-value">${e(display(p.best_score))}</span></div></div><div class="recent-bar"><span>${t("allOutputs")} <span class="eyebrow" id="output-count">${String(data.outputs.filter((o) => o.exists).length).padStart(2, "0")}</span></span><button class="quiet" data-nav="outputs">${t("viewOutputs")}${icon("arrow")}</button></div></section><aside class="card run-card"><div class="section-top"><h2>${t("run")}</h2><span class="status-pill" id="run-status"><span class="dot"></span>${t(p.run_active ? "active" : "idle")}</span></div><span class="eyebrow">${t("model")}</span><div class="run-model">${e(effectiveModel())}</div><label for="mode" class="sr-only">${t("mode")}</label>${select(
-      "mode",
-      [
-        ["normal", "normal"],
-        ["continuous", "continuous"],
-        ["diagnostic", "diagnostic"],
-      ],
-      prefs.mode,
-    )}<button class="primary" data-action="run" ${p.run_active || needsKey ? "disabled" : ""}>${icon("play")}${t("start")}</button><div class="run-secondary"><button data-action="resume" ${!data.resume.can_resume || needsKey ? "disabled" : ""}>${icon("resume")}${t("resume")}</button><button data-action="stop" ${!p.run_active || data.stop_requested || p.stoppable === false ? "disabled" : ""}>${icon("stop")}${t("stop")}</button></div><p class="run-hint">${needsKey ? t("keyHint") : `${prefs.provider === "gemini" ? "Gemini" : "Ollama"} · ${t(prefs.drafting_mode === "best_guided" ? "best" : prefs.drafting_mode === "continue_from_previous_draft" ? "previous" : "fresh")}`} <button class="link-button" data-nav="settings">${t("configure")}</button></p><div class="divider"></div><button class="detail-link" data-action="logs"><span>${t("logs")}</span>${icon("arrow")}</button><button class="detail-link" data-action="checkpoint"><span>${t("checkpoint")}</span>${icon("arrow")}</button>${data.stop_requested && p.run_active ? `<p class="run-hint">${t("stopPending")}</p>` : ""}</aside></div>`;
+    needsKey = prefs.provider === "gemini" && !apiKey && !boot.config.key_available;
+  const strategy = prefs.drafting_mode === "best_guided" ? "best"
+    : prefs.drafting_mode === "continue_from_previous_draft" ? "previous" : "fresh";
+  const modes = [["normal", "normal"], ["continuous", "continuous"], ["diagnostic", "diagnostic"]];
+  const tabs = [["task", "brief"], ["memory", "memory"]];
+  const metrics = [
+    ["stage", "pulse", localizedStage(p.stage)],
+    ["round", "layers", display(p.round)],
+    ["score", "trophy", display(p.best_score)],
+  ];
+  $("#view").innerHTML = `
+    <div class="workspace-grid">
+      <section class="card editor-card">
+        <div class="editor-toolbar">
+          <div class="editor-tabs" role="tablist" aria-label="${t("brief")}">
+            ${tabs.map(([key, label]) =>
+              `<button role="tab" aria-selected="${state.editor === key}" data-editor="${key}">${icon(key)}${t(label)}</button>`
+            ).join("")}
+          </div>
+          <button class="icon-button" data-action="editor" title="${t("fullEditor")}" aria-label="${t("fullEditor")}">${icon("expand")}</button>
+        </div>
+        <textarea id="editor" aria-label="${t(state.editor === "task" ? "brief" : "memory")}" spellcheck="false" placeholder="${t(state.editor === "task" ? "editorHelp" : "memoryHelp")}">${e(draft[state.editor])}</textarea>
+        <div class="editor-footer">
+          <span id="save-state" role="status">${saveLabel(draft.dirty)}</span>
+          ${button("save", "save", "save-button", "save")}
+        </div>
+      </section>
+      <aside class="card run-card">
+        <div class="section-top">
+          <h2>${t("run")}</h2>
+          <span class="status-pill" id="run-status">${runStatus(p.run_active)}</span>
+        </div>
+        <button class="run-model" data-nav="settings" title="${t("configure")}" aria-label="${t("configure")}: ${e(effectiveModel())}">
+          ${icon("cube")}
+          <span><strong>${e(effectiveModel())}</strong>
+            <small>${prefs.provider === "gemini" ? "Gemini" : "Ollama"} · ${t(strategy)}</small>
+          </span>${icon("settings")}
+        </button>
+        ${needsKey ? `<p class="hint-banner">${t("keyHint")}</p>` : ""}
+        <label for="mode" class="sr-only">${t("mode")}</label>
+        <div class="mode-picker">${icon("mode")}${select("mode", modes, prefs.mode)}${icon("down")}</div>
+        <button class="primary" data-action="run" ${p.run_active || needsKey ? "disabled" : ""}>${icon("play")}${t("start")}</button>
+        <div class="run-secondary">
+          <button data-action="resume" ${!data.resume.can_resume || needsKey ? "disabled" : ""}>${icon("resume")}${t("resume")}</button>
+          <button data-action="stop" ${!p.run_active || data.stop_requested || p.stoppable === false ? "disabled" : ""}>${icon("stop")}${t("stop")}</button>
+        </div>
+        <p class="hint-banner" id="stop-pending" ${data.stop_requested && p.run_active ? "" : "hidden"}>${t("stopPending")}</p>
+        <div class="run-details">
+          <button class="detail-link" data-action="logs">${icon("log")}${t("logs")}${icon("right")}</button>
+          <button class="detail-link" data-action="checkpoint">${icon("checkpoint")}${t("checkpoint")}${icon("right")}</button>
+        </div>
+      </aside>
+      <section class="metrics-strip card" aria-label="${t("overview")}">
+        ${metrics.map(([key, symbol, value]) => `<div class="metric">
+          <span class="metric-symbol">${icon(symbol)}</span>
+          <div><span class="metric-label">${t(key)}</span><span id="${key}" class="metric-value">${e(value)}</span></div>
+        </div>`).join("")}
+        <button class="metric" data-nav="outputs" title="${t("viewOutputs")}">
+          <span class="metric-symbol">${icon("folder")}</span>
+          <span><span class="metric-label">${t("outputs")}</span><span id="output-count" class="metric-value">${String(data.outputs.filter((o) => o.exists).length).padStart(2, "0")}</span></span>
+          ${icon("arrow")}
+        </button>
+      </section>
+    </div>`;
 }
+
 function renderOutputs() {
   const row = data.outputs.find((o) => o.id === outputIndex) || data.outputs[0];
   outputIndex = row?.id || 0;
@@ -597,6 +700,10 @@ function column(key) {
   };
   return labels[key] || key.replaceAll("_", " ");
 }
+const narrowChart = window.matchMedia("(max-width: 600px)");
+narrowChart.addEventListener("change", () => {
+  if (state.page === "analytics" && analysis) renderAnalytics();
+});
 function chart(rows) {
   if (!rows?.length) return "";
   const keys = Object.keys(rows[0]).filter(
@@ -614,23 +721,19 @@ function chart(rows) {
     );
   const min = Math.min(0, ...values),
     max = Math.max(1, ...values),
-    width = 680,
+    width = narrowChart.matches ? 326 : 680,
     height = 200;
   const point = (r, i, k) =>
     `${45 + (i * (width - 65)) / Math.max(rows.length - 1, 1)},${height - 25 - (((Number(r[k]) || 0) - min) / (max - min)) * (height - 50)}`;
   let svg = "";
   for (let i = 0; i <= 3; i++) {
     const y = 25 + i * 50;
-    svg += `<line x1="45" x2="665" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="0" y="${y + 4}">${(max - ((max - min) * i) / 3).toFixed(1)}</text>`;
+    svg += `<line x1="45" x2="${width - 15}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="0" y="${y + 4}">${(max - ((max - min) * i) / 3).toFixed(1)}</text>`;
   }
+  const palette = ["var(--accent)", "var(--amber)", "var(--danger)", "var(--muted)", "var(--olive)"];
+  const seriesColor = (index) => palette[index % palette.length];
   series.forEach((key, j) => {
-    const color = [
-      "var(--accent)",
-      "var(--muted)",
-      "var(--danger)",
-      "var(--chart-4)",
-      "var(--chart-5)",
-    ][j % 5];
+    const color = seriesColor(j);
     let segment = [];
     const flush = () => {
       if (segment.length)
@@ -649,7 +752,7 @@ function chart(rows) {
       svg += `<circle cx="${cx}" cy="${cy}" r="3" fill="${color}"><title>${e(column(key))}: ${e(r[key])}</title></circle>`;
     });
   });
-  return `<svg class="chart" viewBox="0 0 680 210" role="img" aria-label="${e(t(state.chart))}">${svg}<text x="45" y="205">${e(rows[0].round ?? rows[0].agent ?? "1")}</text><text x="640" y="205">${e(rows.at(-1).round ?? rows.at(-1).agent ?? rows.length)}</text></svg><div class="legend">${series.map((k, j) => `<span style="--series-color:${["var(--accent)", "var(--muted)", "var(--danger)", "var(--chart-4)", "var(--chart-5)"][j % 5]}">${e(column(k))}</span>`).join("")}</div>`;
+  return `<svg class="chart" viewBox="0 0 ${width} 210" role="img" aria-label="${e(t(state.chart))}">${svg}<text x="45" y="205">${e(rows[0].round ?? rows[0].agent ?? "1")}</text><text x="${width - 15}" y="205" text-anchor="end">${e(rows.at(-1).round ?? rows.at(-1).agent ?? rows.length)}</text></svg><div class="legend">${series.map((k, j) => `<span style="--series-color:${seriesColor(j)}">${e(column(k))}</span>`).join("")}</div>`;
 }
 function renderAnalytics() {
   if (!analysis) {
@@ -720,19 +823,11 @@ async function loadAnalytics() {
       $("#view").innerHTML = empty();
   }
 }
-function revealActiveSetting() {
-  const nav = $(".settings-nav"),
-    active = nav?.querySelector(".active");
-  if (active && nav.scrollWidth > nav.clientWidth)
-    nav.scrollLeft += active.getBoundingClientRect().left
-      - nav.getBoundingClientRect().left
-      - (nav.clientWidth - active.offsetWidth) / 2;
-}
-window.addEventListener("resize", revealActiveSetting);
 function renderSettings() {
   const sections = ["connections", "strategy", "models", "appearance", "tools"];
+  const symbols = { connections: "connections", strategy: "settings", models: "cube", appearance: "sun", tools: "tools" };
   $("#view").innerHTML =
-    `<div class="settings-layout"><nav class="settings-nav" aria-label="${t("settings")}">${sections.map((n) => `<button data-setting="${n}" class="${state.setting === n ? "active" : ""}">${t(n)}</button>`).join("")}</nav><section class="card settings-section" id="settings-section"></section></div>`;
+    `<div class="settings-layout"><nav class="settings-nav" aria-label="${t("settings")}">${sections.map((n) => `<button data-setting="${n}" class="${state.setting === n ? "active" : ""}">${icon(symbols[n])}${t(n)}</button>`).join("")}</nav><section class="card settings-section" id="settings-section"></section></div>`;
   let html = `<h2>${t(state.setting)}</h2>`;
   if (state.setting === "connections") {
     html += `<div class="form-grid">${field(
@@ -787,9 +882,9 @@ function renderSettings() {
       true,
     )}</div><p class="help">${state.lang === "zh" ? "这些选项应用于下一次研究运行。" : "These options apply to your next research run."}</p>`;
   } else if (state.setting === "models") {
-    html += `<p class="help">${t("modelsHelp")}</p><div class="section-top"><h3>${t("installed")}</h3>${button("models", "refresh", "quiet", "refresh")}</div>${modelError ? `<p class="hint-banner">${e(modelError)}</p>` : ""}${installed.length ? `<div class="file-list">${installed.map((m) => `<div class="file-row"><span class="file-label" style="font-family:var(--mono)">${e(m.name)}</span><button class="icon-button danger" data-delete="${e(m.name)}" title="${t("delete")}" aria-label="${t("delete")} ${e(m.name)}">${icon("close")}</button></div>`).join("")}</div>` : `<p class="help">${t("noModels")}</p>`}<div class="subsection">${field("pullName", `<input id="pull-name" placeholder="qwen3:8b" autocomplete="off">`)}<div class="actions">${button("pull", "pull", "", "download")}</div></div><div class="actions">${button("model-logs", "logs", "quiet", "log")}</div>`;
+    html += `<div class="section-top"><h3>${t("installed")}</h3>${button("models", "refresh", "quiet", "refresh")}</div>${modelError ? `<p class="hint-banner">${e(modelError)}</p>` : ""}${installed.length ? `<div class="file-list">${installed.map((m) => `<div class="file-row"><span class="file-label" style="font-family:var(--mono)">${e(m.name)}</span><button class="icon-button danger" data-delete="${e(m.name)}" title="${t("delete")}" aria-label="${t("delete")} ${e(m.name)}">${icon("close")}</button></div>`).join("")}</div>` : `<p class="help">${t("noModels")}</p>`}<div class="subsection">${field("pullName", `<input id="pull-name" placeholder="qwen3:8b" autocomplete="off">`)}<div class="actions">${button("pull", "pull", "", "download")}</div></div><div class="actions">${button("model-logs", "logs", "quiet", "log")}</div>`;
   } else if (state.setting === "appearance") {
-    html += `<p class="help">${t("themeHelp")}</p>${themeOptions("settings-theme", true)}<p class="help theme-current" id="theme-current" role="status">${t("themeCurrent", { mode: t(document.documentElement.dataset.theme) })}</p>`;
+    html += `${themeOptions("settings-theme", true)}<p class="help theme-current" id="theme-current" role="status">${t("themeCurrent", { mode: t(document.documentElement.dataset.theme) })}</p>`;
   } else {
     html += `<h3>${t("tests")}</h3><p class="help">${t("testsHelp")}</p><div class="actions">${button("tests", "runTests")}</div><div class="subsection"><h3>${t("location")}</h3><p class="code">${e(data.project_path || selected)}</p></div>`;
   }
@@ -802,7 +897,6 @@ function renderSettings() {
   if (result)
     html += `<div class="result" role="status">${e(formatResult(result))}</div>`;
   $("#settings-section").innerHTML = html;
-  revealActiveSetting();
 }
 function formatResult(r) {
   if (r.message_key) return message(r);
@@ -892,26 +986,10 @@ async function save() {
   if (selected === project && state.page === "dashboard") renderDashboard();
 }
 async function act(action) {
-  if (action === "collapse") {
-    if (matchMedia("(max-width:920px)").matches) {
-      $("#app").classList.toggle("mobile-expanded");
-      const expanded = $("#app").classList.contains("mobile-expanded");
-      $(".collapse").setAttribute("aria-expanded", String(expanded));
-      $(".collapse").setAttribute(
-        "aria-label",
-        t(expanded ? "collapse" : "expand"),
-      );
-      return;
-    }
-    state.collapsed = !state.collapsed;
-    savePreference("ara-collapsed", state.collapsed);
-    $("#app").classList.toggle("collapsed", state.collapsed);
-    $(".collapse").setAttribute("aria-expanded", String(!state.collapsed));
-    $(".collapse").setAttribute(
-      "aria-label",
-      t(state.collapsed ? "expand" : "collapse"),
-    );
-    $(".collapse").title = t(state.collapsed ? "expand" : "collapse");
+  if (action === "motion") {
+    paused = !paused;
+    savePreference("ara-paused", String(paused));
+    syncMotion();
     return;
   }
   if (action === "language") {
@@ -970,7 +1048,7 @@ async function act(action) {
   }
   if (action === "new-project") {
     const zh = state.lang === "zh";
-    openPanel(zh ? "新建研究" : "New research", `<label for="new-project-name">${zh ? "文件夹名称" : "Folder name"}</label><input id="new-project-name" maxlength="100" autocomplete="off"><label for="new-project-task">${zh ? "研究任务" : "Research task"}</label><textarea id="new-project-task" rows="7"></textarea><button class="primary" data-action="create-project">${zh ? "创建研究" : "Create research"}</button>`);
+    openPanel(zh ? "新建研究" : "New research", `<label for="new-project-name">${zh ? "文件夹名称" : "Folder name"}</label><input id="new-project-name" maxlength="100" autocomplete="off"><label for="new-project-task">${zh ? "研究任务" : "Task"}</label><textarea id="new-project-task" rows="7"></textarea><button class="primary" data-action="create-project">${zh ? "创建研究" : "Create research"}</button>`);
     $("#new-project-name").focus();
     return;
   }
@@ -982,7 +1060,7 @@ async function act(action) {
     actionButton.disabled = true;
     actionButton.classList.add("busy");
   }
-  toast(t("busy"));
+  if (action !== "models") toast(t("busy"));
   try {
     if (action === "create-project") {
       const created = await api("/api/action", {action: "create_project", name: $("#new-project-name").value, task: $("#new-project-task").value});
@@ -1146,8 +1224,8 @@ async function refreshStatus() {
       $("#stage").textContent = localizedStage(data.progress.stage);
       $("#round").textContent = display(data.progress.round);
       $("#score").textContent = display(data.progress.best_score);
-      $("#run-status").innerHTML =
-        `<span class="dot"></span>${t(data.progress.run_active ? "active" : "idle")}`;
+      $("#run-status").innerHTML = runStatus(data.progress.run_active);
+      $("#stop-pending").hidden = !data.stop_requested || !data.progress.run_active;
       const needsKey =
         prefs.provider === "gemini" && !apiKey && !boot.config.key_available;
       $('[data-action="run"]').disabled =
@@ -1175,13 +1253,21 @@ async function refreshStatus() {
     if ($("#run-status")) $("#run-status").textContent = t("offline");
   }
 }
-document.addEventListener("click", async (event) => {
+function closeOutsidePicker(event) {
   const picker = $(".theme-picker[open]");
   if (picker && !picker.contains(event.target)) picker.open = false;
+}
+document.addEventListener("focusin", closeOutsidePicker);
+document.addEventListener("click", closeOutsidePicker);
+document.addEventListener("click", async (event) => {
   const node = event.target.closest("button,a");
   if (!node) return;
   if (node.dataset.nav || node.classList.contains("brand")) {
     event.preventDefault();
+    if (node.classList.contains("run-model")) {
+      state.setting = "connections";
+      result = null;
+    }
     state.page = node.dataset.nav || "dashboard";
     history.replaceState(null, "", `#${state.page}`);
     shell();
@@ -1231,14 +1317,13 @@ document.addEventListener("click", async (event) => {
 document.addEventListener("input", (event) => {
   const node = event.target;
   if (["editor", "large-editor"].includes(node.id)) {
-    drafts[selected][state.editor] = node.value;
-    drafts[selected].dirty =
-      drafts[selected].task !== drafts[selected].savedTask ||
-      drafts[selected].memory !== drafts[selected].savedMemory;
-    if ($("#save-state"))
-      $("#save-state").textContent = t(
-        drafts[selected].dirty ? "unsaved" : "saved",
-      );
+    const draft = drafts[selected];
+    draft[state.editor] = node.value;
+    const dirty = draft.task !== draft.savedTask || draft.memory !== draft.savedMemory;
+    if (dirty !== draft.dirty) {
+      draft.dirty = dirty;
+      if ($("#save-state")) $("#save-state").innerHTML = saveLabel(dirty);
+    }
     if (node.id === "large-editor" && $("#editor"))
       $("#editor").value = node.value;
   }
